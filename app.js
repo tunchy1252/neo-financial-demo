@@ -140,10 +140,102 @@ document.querySelector(".dialog-close").addEventListener("click", () => dialog.c
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
-document.querySelector("#verify-demo").addEventListener("click", () => {
-  document.querySelector("#dialog-status").textContent = "Account overview opened — no live bank connection was made.";
-  dialog.close();
-  document.querySelector("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+const linkStatus = document.querySelector("#linked-accounts-status");
+const accountList = document.querySelector("#linked-account-list");
+const connectBank = document.querySelector("#connect-bank");
+const disconnectAccount = document.querySelector("#disconnect-account");
+
+function formatAccountBalance(balance, currency) {
+  if (!Number.isFinite(balance)) return "Balance unavailable";
+  try {
+    return new Intl.NumberFormat("en-GB", { style: "currency", currency }).format(balance);
+  } catch {
+    return `${balance.toFixed(2)} ${currency}`;
+  }
+}
+
+function showLinkedAccounts(accounts) {
+  accountList.replaceChildren();
+  if (accounts.length === 0) {
+    linkStatus.textContent = "No accounts were returned. Check your bank consent or try linking again.";
+    return;
+  }
+
+  linkStatus.textContent = "Connected via TrueLayer. Read-only access is active for this browser session.";
+  accounts.forEach((account) => {
+    const row = document.createElement("article");
+    row.className = "linked-account-row";
+    const accountName = document.createElement("strong");
+    accountName.textContent = account.name;
+    const balance = document.createElement("span");
+    balance.textContent = formatAccountBalance(account.balance, account.currency);
+    row.append(accountName, balance);
+    accountList.append(row);
+  });
+}
+
+async function loadLinkedAccounts() {
+  const linkResult = new URLSearchParams(window.location.search).get("link");
+  const linkMessages = {
+    connected: "Account connected. Review the account names and balances below.",
+    cancelled: "Account linking was cancelled.",
+    failed: "We couldn’t complete account linking. Please try again.",
+    "not-configured": "Account linking is not configured yet."
+  };
+  if (linkResult && linkMessages[linkResult]) {
+    linkStatus.textContent = linkMessages[linkResult];
+    history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+  }
+
+  try {
+    const response = await fetch("/api/accounts", { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) {
+      const error = new Error(result.error || "Account details are unavailable.");
+      error.configured = result.configured === true;
+      error.connected = result.connected === true;
+      throw error;
+    }
+
+    connectBank.href = result.configured ? "/auth/truelayer" : "#";
+    connectBank.setAttribute("aria-disabled", String(!result.configured));
+    connectBank.classList.toggle("disabled", !result.configured);
+    if (result.connected) {
+      disconnectAccount.hidden = false;
+      showLinkedAccounts(result.accounts);
+    } else if (result.configured) {
+      if (!linkResult || !linkMessages[linkResult]) {
+        linkStatus.textContent = "No account linked. Continue to TrueLayer to choose your bank and give read-only consent.";
+      }
+    } else if (!linkResult || linkResult !== "not-configured") {
+      linkStatus.textContent = "Account linking is unavailable until the service is configured.";
+    }
+  } catch (error) {
+    connectBank.href = error.configured ? "/auth/truelayer" : "#";
+    connectBank.setAttribute("aria-disabled", String(!error.configured));
+    connectBank.classList.toggle("disabled", !error.configured);
+    disconnectAccount.hidden = !error.connected;
+    linkStatus.textContent = error.message || "Account details are temporarily unavailable.";
+  }
+}
+
+connectBank.addEventListener("click", (event) => {
+  if (connectBank.getAttribute("aria-disabled") === "true") event.preventDefault();
+});
+
+disconnectAccount.addEventListener("click", async () => {
+  disconnectAccount.disabled = true;
+  try {
+    const response = await fetch("/api/disconnect", { method: "POST" });
+    if (!response.ok) throw new Error("Disconnect failed.");
+    accountList.replaceChildren();
+    disconnectAccount.hidden = true;
+    linkStatus.textContent = "Disconnected. To revoke provider consent, use your bank’s consent settings.";
+  } catch {
+    linkStatus.textContent = "We couldn’t disconnect the account. Please try again.";
+  } finally {
+    disconnectAccount.disabled = false;
+  }
 });
 
 const transactionFilter = document.querySelector("#transaction-filter");
@@ -159,3 +251,4 @@ transactionFilter.addEventListener("click", () => {
 
 updateEscrowEstimate();
 updateCompoundEstimate();
+loadLinkedAccounts();

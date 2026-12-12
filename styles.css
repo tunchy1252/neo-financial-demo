@@ -296,6 +296,13 @@ button { cursor: pointer; }
 .dashboard-header-right .sample-tag { color: #9ab8df; background: #142e4e; }
 .dashboard-header-right p { margin: 10px 0 15px; color: #9baec3; font-size: 10px; line-height: 1.65; }
 .dashboard-header-right .button { min-height: 40px; font-size: 10px; }
+.linked-accounts-panel { margin-bottom: 20px; padding: 20px 22px; color: #eff5fc; background: #102b49; border: 1px solid #244362; border-radius: 7px; }
+.linked-accounts-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.linked-accounts-heading h3 { margin: 6px 0 0; font-family: var(--display); font-size: 18px; letter-spacing: -.03em; }
+.linked-accounts-status { margin: 12px 0 0; color: #a7b9cc; font-size: 10px; line-height: 1.6; }
+.linked-account-list { display: grid; gap: 8px; margin-top: 12px; }
+.linked-account-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; color: #223b58; background: #fff; border-radius: 4px; font-size: 11px; }
+.linked-account-row span { font-variant-numeric: tabular-nums; font-weight: 700; }
 .dashboard-shell { overflow: hidden; color: #20344e; background: #fff; border-radius: 8px; box-shadow: 0 20px 70px rgba(0,0,0,.25); }
 .dash-topbar { display: flex; height: 58px; align-items: center; justify-content: space-between; padding: 0 23px; border-bottom: 1px solid #edf0f4; }
 .dash-brand { display: flex; align-items: center; gap: 9px; font-family: var(--display); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
@@ -421,11 +428,12 @@ button { cursor: pointer; }
 .dialog-copy { margin: 0; color: #738194; font-size: 10px; line-height: 1.7; }
 .simulated-code { display: flex; justify-content: center; gap: 8px; margin: 22px 0 15px; }
 .simulated-code span { display: grid; width: 38px; height: 43px; place-items: center; color: #295eaa; background: #f2f7ff; border: 1px solid #dce8f8; border-radius: 4px; font-family: var(--display); font-size: 17px; font-weight: 700; }
-.simulated-note { display: flex; gap: 10px; padding: 11px; background: #fff8e9; border: 1px solid #f5e8c9; border-radius: 5px; }
-.simulated-note > span { color: #b8872c; font-size: 15px; }
-.simulated-note p { margin: 0; color: #8b774e; font-size: 8px; line-height: 1.6; }
-.simulated-note strong { color: #8a6826; font-size: 7px; letter-spacing: .1em; }
-.dialog-verify { width: 100%; margin-top: 16px; font-size: 10px; }
+.simulated-note { display: flex; gap: 10px; margin-top: 20px; padding: 11px; background: #f0f7ff; border: 1px solid #dce9f8; border-radius: 5px; }
+.simulated-note > span { color: #287c68; font-size: 15px; }
+.simulated-note p { margin: 0; color: #596e85; font-size: 8px; line-height: 1.6; }
+.simulated-note strong { color: #315d8c; font-size: 7px; letter-spacing: .1em; }
+.dialog-verify { display: flex; width: 100%; margin-top: 16px; font-size: 10px; text-align: center; }
+.dialog-verify.disabled { opacity: .55; cursor: not-allowed; }
 .dialog-status { min-height: 15px; margin: 10px 0 0; color: #168267; text-align: center; font-size: 9px; }
 .dialog-privacy { margin: 12px 0 0; color: #9aa5b1; text-align: center; font-size: 8px; }
 .toast { position: fixed; z-index: 15; right: 22px; bottom: 22px; max-width: 300px; padding: 12px 15px; color: white; background: #12355b; border-radius: 5px; box-shadow: 0 7px 24px rgba(0,0,0,.19); font-size: 10px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }

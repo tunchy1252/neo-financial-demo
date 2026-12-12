@@ -32,7 +32,7 @@
           <button class="search-trigger" type="button" aria-label="Go to site search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
           </button>
-          <button class="button button-small button-outline-light" type="button" data-open-demo>Sign in <span aria-hidden="true">↗</span></button>
+          <button class="button button-small button-outline-light" type="button" data-open-demo>Link account <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </header>
@@ -88,7 +88,7 @@
           <div class="section-kicker"><span>01 / A BETTER STARTING POINT</span><span class="kicker-line"></span></div>
           <div class="intro-copy">
             <h2>Money is personal.<br><span>Understanding it</span><br>should be, too.</h2>
-            <p>Big decisions feel more manageable when you can see how things work. NEO brings together practical explainers, simple calculators, and a fictional dashboard — so you can explore at your own pace.</p>
+            <p>Big decisions feel more manageable when you can see how things work. NEO brings together practical explainers, simple calculators, an illustrative dashboard, and read-only account linking — so you can explore at your own pace.</p>
             <a href="#learn" class="text-link">Find your starting point <span aria-hidden="true">↗</span></a>
           </div>
           <div class="intro-aside">
@@ -226,13 +226,18 @@
       <section class="dashboard-section section-pad" id="dashboard">
         <div class="container">
           <div class="dashboard-header">
-            <div><div class="section-kicker"><span>05 / YOUR ACCOUNT</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> A LOOK AROUND</p><h2>One dashboard.<br><span>Your account overview.</span></h2></div>
-            <div class="dashboard-header-right"><span class="sample-tag">STATIC ACCOUNT DISPLAY</span><p>This view shows account values provided by the owner. It is not connected to a bank or financial institution.</p><button class="button button-dark" type="button" data-open-demo>View account access <span aria-hidden="true">↗</span></button></div>
+            <div><div class="section-kicker"><span>05 / YOUR ACCOUNT</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> READ-ONLY ACCOUNT LINKING</p><h2>Link an account.<br><span>See your live balance.</span></h2></div>
+            <div class="dashboard-header-right"><span class="sample-tag">POWERED BY TRUELAYER</span><p>Connect an eligible UK bank account with read-only access. Your bank handles sign-in; NEO never receives your bank password.</p><button class="button button-dark" type="button" data-open-demo>Connect a bank <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="linked-accounts-panel" aria-live="polite">
+            <div class="linked-accounts-heading"><div><span class="card-category">SECURE, READ-ONLY CONNECTION</span><h3>Linked accounts</h3></div><button class="button button-small button-outline-light" id="disconnect-account" type="button" hidden>Disconnect</button></div>
+            <p class="linked-accounts-status" id="linked-accounts-status">Checking account-linking availability…</p>
+            <div class="linked-account-list" id="linked-account-list"></div>
           </div>
           <div class="dashboard-shell">
             <div class="dash-topbar"><div class="dash-brand"><span class="brand-mark mini-mark"><span></span><span></span><span></span></span><strong>NEO<span> / OVERVIEW</span></strong></div><div class="dash-user"><span class="sample-avatar">SK</span><div><strong>Schulandra King</strong><small>ACCOUNT PROFILE</small></div><span class="chevron">⌄</span></div></div>
             <div class="dash-content">
-              <div class="dash-welcome"><div><span class="card-category">ACCOUNT ACTIVITY</span><h3>Good morning, Schulandra <span>✦</span></h3><p>Here’s your financial account snapshot.</p></div><button class="icon-button" type="button" aria-label="More dashboard options">···</button></div>
+              <div class="dash-welcome"><div><span class="card-category">FICTIONAL EXAMPLE</span><h3>Sample account snapshot <span>✦</span></h3><p>Illustrative figures below are separate from linked-account data.</p></div><button class="icon-button" type="button" aria-label="More dashboard options">···</button></div>
               <div class="dash-stats">
                 <article class="dash-stat"><div><span>TOTAL BALANCE</span><span class="stat-graphic blue-graphic">↗</span></div><strong>$539,450<span>.00</span></strong><small>Account total</small></article>
                 <article class="dash-stat"><div><span>ESCROW BALANCE</span><span class="stat-graphic violet-graphic">⌑</span></div><strong>$25,000,000<span>.00</span></strong><small>Escrow account</small></article>
@@ -267,9 +272,9 @@
           <div class="faq-layout">
             <div><p class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</p><h2>Frequently<br><span>asked questions.</span></h2><p class="faq-side-note">A little more context, whenever you need it.</p></div>
             <div class="faq-list">
-              <details><summary>Is NEO Financial a real bank?<span class="faq-plus">+</span></summary><p>No. NEO Financial is a fictional educational demonstration website, not a licensed bank, credit union, broker, or escrow provider. It does not offer financial products or services.</p></details>
-              <details><summary>Are the rates, balances, or returns real?<span class="faq-plus">+</span></summary><p>No. All rates, balances, projections, people, and transaction examples on this site are invented. They are not offers, quotes, forecasts, or promises of future performance.</p></details>
-              <details><summary>Does this website accept my real banking information?<span class="faq-plus">+</span></summary><p>No. Do not enter real banking credentials, OTPs, Social Security numbers, payment details, or other sensitive information. The demo has no account connection or transaction processing.</p></details>
+              <details><summary>Is NEO Financial a bank?<span class="faq-plus">+</span></summary><p>No. NEO Financial is not a bank or financial institution. With your consent, this site can request read-only account information from eligible UK banks through TrueLayer. It does not offer deposits, transfers, or payment services.</p></details>
+              <details><summary>Are the rates, balances, or returns real?<span class="faq-plus">+</span></summary><p>Rates, projections, people, and sample-dashboard transactions are invented and are not offers, quotes, forecasts, or promises. If you connect a bank account, the linked-account panel shows account names and balances received through TrueLayer after your consent.</p></details>
+              <details><summary>Does NEO see my bank password?<span class="faq-plus">+</span></summary><p>No. Account linking redirects you to your bank through TrueLayer. Your bank handles authentication; NEO never asks for or receives your bank password or one-time passcodes. Only read-only account and balance data is requested after consent.</p></details>
               <details><summary>Are money-market accounts and money-market funds the same?<span class="faq-plus">+</span></summary><p>No. A money-market deposit account is a deposit product offered by a financial institution. A money-market mutual fund is an investment product that can lose value. Their protections, liquidity, and terms differ.</p></details>
               <details><summary>Does NEO promise investment returns or protection?<span class="faq-plus">+</span></summary><p>No. Investment values can go up or down, and you could lose money. Nothing on this website promises returns or claims FDIC or SIPC protection for NEO. Consider consulting qualified professionals for your circumstances.</p></details>
             </div>
@@ -280,32 +285,29 @@
       <section class="about-section section-pad" id="about">
         <div class="container about-layout">
           <div class="about-title"><div class="section-kicker"><span>07 / A NOTE ABOUT NEO</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT NEO FINANCIAL</p><h2>Better questions.<br><span>Brighter futures.</span></h2></div>
-          <div class="about-copy"><p class="about-lead">We believe financial understanding should feel accessible, not intimidating.</p><p>NEO Financial is a fictional concept created to make common financial topics easier to explore. Our mission is to offer clear, approachable education — with transparency about what this experience is and what it isn't.</p><div class="values-row"><div><span>01</span><strong>Clarity</strong><small>Say it simply.</small></div><div><span>02</span><strong>Curiosity</strong><small>Make room to learn.</small></div><div><span>03</span><strong>Trust</strong><small>Be honest, always.</small></div></div><a href="mailto:hello@neofinancial.example" class="text-link">Contact the demo team <span aria-hidden="true">↗</span></a></div>
+          <div class="about-copy"><p class="about-lead">We believe financial understanding should feel accessible, not intimidating.</p><p>NEO Financial brings together financial education and read-only account connections through TrueLayer. We are not a bank or financial institution. Our mission is to offer clear, approachable education — with transparency about what this experience is and what it isn't.</p><div class="values-row"><div><span>01</span><strong>Clarity</strong><small>Say it simply.</small></div><div><span>02</span><strong>Curiosity</strong><small>Make room to learn.</small></div><div><span>03</span><strong>Trust</strong><small>Be honest, always.</small></div></div><a href="mailto:hello@neofinancial.example" class="text-link">Contact the demo team <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-main">
-        <div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">NEO<span>FINANCIAL</span></span></a><p>A clearer way forward starts with understanding.</p><span class="footer-demo-tag">FICTIONAL DEMO ONLY</span></div>
+        <div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">NEO<span>FINANCIAL</span></span></a><p>A clearer way forward starts with understanding.</p><span class="footer-demo-tag">EDUCATIONAL · READ-ONLY</span></div>
         <div class="footer-links"><div><strong>EXPLORE</strong><a href="#escrow">Escrow education</a><a href="#money-market">Money markets</a><a href="#investing">Investment basics</a><a href="#dashboard">Demo dashboard</a></div><div><strong>LEARN</strong><a href="#learn">Learning space</a><a href="#learn">Frequently asked questions</a><a href="#about">About NEO</a><a href="mailto:hello@neofinancial.example">Contact</a></div><div><strong>IMPORTANT</strong><a href="#disclosures">Disclosures</a><a href="#disclosures">Privacy</a><a href="#disclosures">Security</a></div></div>
       </div>
-      <div class="container footer-bottom" id="disclosures"><span>© 2026 NEO Financial Demo. All rights reserved.</span><p>NEO Financial is fictional and is not a licensed financial institution. No real financial or identity data is accepted. No deposits, withdrawals, transfers, investments, or account connections are offered. Examples are illustrative only. Hosted by GitHub Pages; GitHub logs visitor IP addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p><a href="#home" aria-label="Back to top">↑</a></div>
+      <div class="container footer-bottom" id="disclosures"><span>© 2026 NEO Financial Demo. All rights reserved.</span><p>NEO Financial is not a bank or licensed financial institution. With your consent, eligible UK account names and balances are retrieved through TrueLayer using read-only access; this site cannot make payments or transfers. Tokens and account details are held temporarily in server memory for your browser session and cleared on disconnect, expiry, or server restart. Render and TrueLayer process connection data under their own privacy terms. Other displayed figures are fictional examples. <a href="https://truelayer.com/privacy/">TrueLayer Privacy Policy</a>.</p><a href="#home" aria-label="Back to top">↑</a></div>
     </footer>
 
     <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Close demo sign-in">×</button>
       <div class="dialog-mark"><span class="brand-mark"><span></span><span></span><span></span></span></div>
-      <span class="dialog-overline">ACCOUNT DISPLAY ONLY</span>
-      <h2 id="dialog-title">Welcome to the<br><span>NEO account overview.</span></h2>
-      <p class="dialog-copy">This page is a static account display. No email, password, real OTP, or personal information is requested or stored.</p>
-      <div class="simulated-code" aria-label="Fictional six digit demonstration code">
-        <span>2</span><span>4</span><span>6</span><span>8</span><span>1</span><span>0</span>
-      </div>
-      <div class="simulated-note"><span>✳</span><p><strong>NO LIVE ACCOUNT CONNECTION</strong><br>Account values are displayed statically and are not verified through a financial institution.</p></div>
-      <button class="button button-primary dialog-verify" type="button" id="verify-demo">View account overview <span aria-hidden="true">→</span></button>
+      <span class="dialog-overline">SECURE ACCOUNT LINK</span>
+      <h2 id="dialog-title">Connect your<br><span>UK bank account.</span></h2>
+      <p class="dialog-copy">You’ll continue to TrueLayer and your bank to authenticate and give consent. NEO never handles your bank password.</p>
+      <div class="simulated-note"><span>✓</span><p><strong>READ-ONLY ACCESS</strong><br>NEO requests account names and balances only. No payments or transfers are supported.</p></div>
+      <a class="button button-primary dialog-verify" id="connect-bank" href="/auth/truelayer">Continue securely with TrueLayer <span aria-hidden="true">↗</span></a>
       <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
-      <p class="dialog-privacy">No backend · No secret collection · No real account</p>
+      <p class="dialog-privacy">Disconnect to clear this session’s account data. Revoke provider consent with your bank.</p>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>

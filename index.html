@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b33">
+    <meta name="description" content="Explore escrow, money-market education, and investing basics in the fictional NEO Financial demo.">
+    <title>NEO Financial — A clearer way forward</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="demo-ribbon"><span class="ribbon-dot"></span> FICTIONAL DEMO · No real accounts, funds, or financial services</div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#home" aria-label="NEO Financial home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">NEO<span>FINANCIAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#escrow">Escrow</a>
+          <a href="#money-market">Money market</a>
+          <a href="#investing">Investing</a>
+          <a href="#learn">Learn</a>
+          <a href="#dashboard">Demo dashboard</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="search-trigger" type="button" aria-label="Go to site search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          </button>
+          <button class="button button-small button-outline-light" type="button" data-open-demo>Sign in <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-grid"></div>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> FINANCE, MADE MORE HUMAN</p>
+            <h1>A clearer way<br>to move <span>forward.</span></h1>
+            <p class="hero-intro">Explore the building blocks of confident money decisions — with a little more clarity and a lot less noise.</p>
+            <div class="hero-buttons">
+              <a class="button button-primary" href="#dashboard">Explore the demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link light-link" href="#learn">Get to know your money <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-note"><span class="shield-icon" aria-hidden="true">✓</span> An educational experience. Not a bank or financial institution.</div>
+          </div>
+          <div class="hero-art" aria-label="Illustrative dashboard card showing sample balances">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="float-label label-top"><span class="tiny-icon blue">↗</span><div><small>Market insight</small><strong>Clarity over complexity</strong></div></div>
+            <div class="balance-card">
+              <div class="card-topline"><span>NEO OVERVIEW</span><span class="live-pill"><i></i> SAMPLE DATA</span></div>
+              <div class="balance-label">Total demo balance</div>
+              <div class="balance-value">$48,250<span>.00</span></div>
+              <div class="balance-divider"></div>
+              <div class="balance-details"><span>Illustrative savings</span><strong>$32,500.00</strong></div>
+              <div class="balance-details"><span>In demo escrow</span><strong>$15,750.00</strong></div>
+              <div class="balance-chart" aria-hidden="true"><span style="height:34%"></span><span style="height:47%"></span><span style="height:39%"></span><span style="height:61%"></span><span style="height:52%"></span><span style="height:73%"></span><span style="height:64%"></span><span style="height:86%"></span><span style="height:70%"></span><span style="height:100%"></span><span style="height:81%"></span><span style="height:92%"></span></div>
+              <div class="chart-caption"><span>Past 12 months</span><span>Illustrative only</span></div>
+            </div>
+            <div class="float-label label-bottom"><span class="tiny-icon mint">✓</span><div><small>Learning moment</small><strong>Small steps add up</strong></div></div>
+          </div>
+        </div>
+        <div class="hero-bottom container"><span>BUILT AROUND YOUR NEXT CHAPTER</span><div class="hero-bottom-line"></div><span class="hero-bottom-muted">Explore · Understand · Decide</span></div>
+      </section>
+
+      <section class="search-section" id="search">
+        <div class="container search-bar">
+          <div class="search-heading"><span class="search-spark" aria-hidden="true">✳</span><div><strong>What would you like to explore?</strong><small>Search our demos, tools, and learning guides.</small></div></div>
+          <form id="site-search-form" role="search">
+            <label class="sr-only" for="site-search-input">Search NEO Financial</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+            <input id="site-search-input" type="search" placeholder="Try “escrow stages” or “compound interest”" autocomplete="off">
+            <button type="submit" class="button button-dark button-small">Search <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="container"><div id="search-results" class="search-results" aria-live="polite"></div></div>
+      </section>
+
+      <section class="intro-section section-pad">
+        <div class="container intro-layout">
+          <div class="section-kicker"><span>01 / A BETTER STARTING POINT</span><span class="kicker-line"></span></div>
+          <div class="intro-copy">
+            <h2>Money is personal.<br><span>Understanding it</span><br>should be, too.</h2>
+            <p>Big decisions feel more manageable when you can see how things work. NEO brings together practical explainers, simple calculators, and a fictional dashboard — so you can explore at your own pace.</p>
+            <a href="#learn" class="text-link">Find your starting point <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="intro-aside">
+            <div class="aside-number">01<span>—</span></div>
+            <p>Plain-language education for real-life money questions.</p>
+            <div class="aside-rule"></div>
+            <div class="aside-number">02<span>—</span></div>
+            <p>Interactive examples, always clearly labeled as fictional.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="services section-pad" id="services">
+        <div class="container">
+          <div class="section-heading-row">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR FINANCIAL TOOLKIT</p><h2>Three ways to build<br><span>your understanding.</span></h2></div>
+            <p class="heading-aside">Start with a question. Leave with a little more confidence.</p>
+          </div>
+          <div class="service-grid">
+            <a href="#escrow" class="service-card service-escrow">
+              <div class="service-card-top"><span class="service-index">01</span><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22M7 13v13m6-13v13m6-13v13m6-13v13M4 27h24M16 4l12 7H4l12-7Z"></path></svg></span></div>
+              <div><span class="card-category">TRANSACTIONAL CLARITY</span><h3>Escrow, explained.</h3><p>See how a neutral third party can help protect funds during a transaction.</p></div>
+              <span class="card-arrow">Explore escrow <b>↗</b></span>
+            </a>
+            <a href="#money-market" class="service-card service-market">
+              <div class="service-card-top"><span class="service-index">02</span><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V8m0 17h23M9 21l6-6 4 3 8-9M22 9h5v5"></path></svg></span></div>
+              <div><span class="card-category">SAVING WITH CONTEXT</span><h3>Make rates make sense.</h3><p>Explore money-market deposit accounts, liquidity, fees, and compounding.</p></div>
+              <span class="card-arrow">Explore money markets <b>↗</b></span>
+            </a>
+            <a href="#investing" class="service-card service-invest">
+              <div class="service-card-top"><span class="service-index">03</span><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"></circle><path d="M16 5v11l8 7"></path></svg></span></div>
+              <div><span class="card-category">LONG-TERM PERSPECTIVE</span><h3>Invest in your know-how.</h3><p>Get familiar with common investment types, risk, and time horizons.</p></div>
+              <span class="card-arrow">Explore investing <b>↗</b></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="escrow-section section-pad" id="escrow">
+        <div class="container">
+          <div class="section-kicker"><span>02 / TRANSACTIONAL CLARITY</span><span class="kicker-line"></span></div>
+          <div class="two-col-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> ESCROW, WITHOUT THE MYSTERY</p><h2>A safer middle<br><span>ground for a deal.</span></h2></div>
+            <p>Escrow is an arrangement where a neutral third party holds assets while the people in a transaction meet agreed conditions. It can add structure — but it does not remove every risk.</p>
+          </div>
+          <div class="escrow-body">
+            <div class="process-panel">
+              <div class="panel-label"><span>HOW A TYPICAL FLOW WORKS</span><span class="panel-count">04 STEPS</span></div>
+              <div class="process-step"><span class="step-number">01</span><div><h3>Agree on the terms</h3><p>Buyer and seller document the conditions, timeline, and responsibilities.</p></div><span class="step-state">AGREEMENT</span></div>
+              <div class="process-step"><span class="step-number">02</span><div><h3>Funds are placed in escrow</h3><p>The buyer sends funds to a qualified escrow provider under the agreed terms.</p></div><span class="step-state">FUNDED</span></div>
+              <div class="process-step"><span class="step-number">03</span><div><h3>Conditions are verified</h3><p>The parties complete their obligations and provide required documentation.</p></div><span class="step-state">IN REVIEW</span></div>
+              <div class="process-step"><span class="step-number">04</span><div><h3>Funds are released</h3><p>When conditions are met, the provider distributes funds as agreed.</p></div><span class="step-state">COMPLETE</span></div>
+              <div class="process-footnote"><span class="info-dot">i</span> Timelines and procedures vary by provider, transaction, and local law.</div>
+            </div>
+            <div class="calculator-card escrow-calculator">
+              <div class="calculator-heading"><span class="calc-icon">↗</span><div><span class="card-category">TRY A SCENARIO</span><h3>Escrow estimator</h3></div></div>
+              <p class="calc-description">Estimate an example deposit amount. This isn't a quote or a payment tool.</p>
+              <label for="escrow-price">Illustrative transaction value</label>
+              <div class="input-with-prefix"><span>$</span><input id="escrow-price" type="number" min="0" step="1000" value="350000" inputmode="decimal"></div>
+              <div class="label-row"><label for="escrow-percent">Example deposit amount</label><span id="escrow-percent-value">5%</span></div>
+              <input id="escrow-percent" class="range-control" type="range" min="1" max="20" value="5">
+              <div class="range-ticks"><span>1%</span><span>10%</span><span>20%</span></div>
+              <div class="estimate-result"><span>Illustrative escrow amount</span><strong id="escrow-result">$17,500</strong></div>
+              <div class="calculator-disclaimer">Fictional example only. Real escrow terms, fees, and protections depend on your provider and contract.</div>
+            </div>
+          </div>
+          <div class="sample-transactions">
+            <div class="sample-heading"><div><span class="card-category">A FICTIONAL WALK-THROUGH</span><h3>Example escrow activity</h3></div><span class="sample-tag">ALL DATA IS MADE UP</span></div>
+            <div class="transaction-grid">
+              <article class="transaction-card"><div class="transaction-top"><span class="transaction-ref">NEO-ES-2048</span><span class="status status-review">In review</span></div><h4>Residential purchase</h4><div class="transaction-meta"><span>Example buyer: Jordan Lee</span><strong>$15,750.00</strong></div><div class="transaction-progress"><span style="width:63%"></span></div><div class="transaction-bottom"><span>Condition review</span><span>Sample · Not real</span></div></article>
+              <article class="transaction-card"><div class="transaction-top"><span class="transaction-ref">NEO-ES-2051</span><span class="status status-funded">Funded</span></div><h4>Equipment purchase</h4><div class="transaction-meta"><span>Example buyer: Morgan Park</span><strong>$8,400.00</strong></div><div class="transaction-progress"><span style="width:34%"></span></div><div class="transaction-bottom"><span>Awaiting inspection</span><span>Sample · Not real</span></div></article>
+              <article class="transaction-card"><div class="transaction-top"><span class="transaction-ref">NEO-ES-2039</span><span class="status status-done">Complete</span></div><h4>Freelance project</h4><div class="transaction-meta"><span>Example buyer: Taylor Quinn</span><strong>$2,250.00</strong></div><div class="transaction-progress"><span style="width:100%"></span></div><div class="transaction-bottom"><span>Released · Oct 14</span><span>Sample · Not real</span></div></article>
+            </div>
+          </div>
+          <div class="safety-strip"><span class="safety-icon">⌑</span><div><strong>Know who holds the funds.</strong><p>Before using escrow, independently verify the provider, understand release conditions, confirm fees in writing, and beware of last-minute payment-instruction changes. NEO is not an escrow provider.</p></div><a href="#learn" class="text-link">Explore the guide <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="market-section section-pad" id="money-market">
+        <div class="container market-layout">
+          <div class="market-copy">
+            <div class="section-kicker"><span>03 / SAVING WITH CONTEXT</span><span class="kicker-line"></span></div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> MONEY-MARKET ACCOUNTS</p>
+            <h2>Let your savings<br><span>find their footing.</span></h2>
+            <p class="market-intro">Money-market deposit accounts may offer interest and access to your money, subject to account terms. Rates can change, and fees or balance requirements may apply.</p>
+            <div class="rate-cards">
+              <div class="rate-card"><span>EXAMPLE RATE A</span><strong>2.10<small>%</small></strong><p>Illustrative APY</p><i>Fictional · Not an offer</i></div>
+              <div class="rate-card rate-featured"><span>EXAMPLE RATE B</span><strong>3.25<small>%</small></strong><p>Illustrative APY</p><i>Fictional · Not an offer</i></div>
+              <div class="rate-card"><span>EXAMPLE RATE C</span><strong>4.00<small>%</small></strong><p>Illustrative APY</p><i>Fictional · Not an offer</i></div>
+            </div>
+            <p class="rate-disclosure">Rates above are invented solely for this demo. Actual rates are set by financial institutions and may change.</p>
+            <div class="account-notes">
+              <div><span class="note-check">✓</span><p><strong>Check access rules</strong>Withdrawal limits and transaction methods vary.</p></div>
+              <div><span class="note-check">✓</span><p><strong>Review fees and terms</strong>Minimum balances and monthly fees may apply.</p></div>
+            </div>
+            <div class="distinction-note"><span class="note-icon">≠</span><p><strong>Not the same as a money-market mutual fund.</strong> A deposit account is a bank product; a mutual fund is an investment that can lose value and is not a bank deposit.</p></div>
+          </div>
+          <div class="market-calculator-wrap">
+            <div class="market-orb" aria-hidden="true"></div>
+            <div class="calculator-card compound-calculator">
+              <div class="calculator-heading"><span class="calc-icon calc-icon-blue">⌁</span><div><span class="card-category">COMPOUNDING, VISUALIZED</span><h3>See the long view</h3></div></div>
+              <p class="calc-description">A simple illustration of how hypothetical savings may grow over time.</p>
+              <label for="principal">Starting balance</label>
+              <div class="input-with-prefix"><span>$</span><input id="principal" type="number" min="0" step="500" value="10000" inputmode="decimal"></div>
+              <div class="compound-controls">
+                <div><div class="label-row"><label for="apy">Example APY</label><span><b id="apy-value">3.25</b>%</span></div><input id="apy" class="range-control" type="range" min="0" max="8" value="3.25" step="0.05"></div>
+                <div><div class="label-row"><label for="years">Time period</label><span><b id="years-value">5</b> years</span></div><input id="years" class="range-control" type="range" min="1" max="20" value="5"></div>
+              </div>
+              <div class="compound-result"><div><span>Illustrative ending balance</span><strong id="compound-total">$11,734.11</strong></div><div class="growth-pill"><span>Example growth</span><strong id="compound-growth">+$1,734.11</strong></div></div>
+              <div class="mini-chart" aria-label="Illustrative savings projection chart" id="compound-chart"></div>
+              <div class="chart-years"><span>Today</span><span id="chart-end-year">Year 5</span></div>
+              <div class="calculator-disclaimer">Illustration assumes a constant rate and annual compounding. Actual rates, compounding, taxes, fees, and results vary. No earnings are promised.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="invest-section section-pad" id="investing">
+        <div class="container">
+          <div class="section-heading-row invest-heading">
+            <div><div class="section-kicker"><span>04 / LONG-TERM PERSPECTIVE</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> INVESTING, MADE APPROACHABLE</p><h2>Different paths.<br><span>Different trade-offs.</span></h2></div>
+            <div class="invest-aside"><p>Every investment involves risk. The right mix depends on your goals, time horizon, and personal circumstances. Learn the basics before making decisions.</p><span class="risk-key"><i class="risk-low"></i> Lower relative risk <i class="risk-high"></i> Higher relative risk</span></div>
+          </div>
+          <div class="investment-grid">
+            <article class="investment-card"><div class="investment-top"><span class="invest-icon icon-stock">↗</span><span class="risk-label">VARIES</span></div><h3>Stocks & ETFs</h3><p>Stocks represent ownership in a company. ETFs hold a basket of assets and trade on exchanges.</p><div class="risk-meter"><span style="width:76%"></span></div><div class="risk-range"><span>Risk varies</span><span>Short to long term</span></div></article>
+            <article class="investment-card"><div class="investment-top"><span class="invest-icon icon-bond">⌁</span><span class="risk-label">LOW–MEDIUM*</span></div><h3>Bonds & Treasuries</h3><p>Bonds are debt securities. U.S. Treasury securities are backed by the U.S. government, but carry risks including inflation and interest-rate risk.</p><div class="risk-meter"><span style="width:38%"></span></div><div class="risk-range"><span>Lower relative risk*</span><span>Short to long term</span></div></article>
+            <article class="investment-card"><div class="investment-top"><span class="invest-icon icon-fund">◌</span><span class="risk-label">VARIES</span></div><h3>Mutual funds</h3><p>Pool money with other investors to hold a portfolio selected to match a fund's stated strategy.</p><div class="risk-meter"><span style="width:58%"></span></div><div class="risk-range"><span>Risk varies</span><span>Medium to long term</span></div></article>
+            <article class="investment-card"><div class="investment-top"><span class="invest-icon icon-cash">≋</span><span class="risk-label">LOW–MODERATE*</span></div><h3>Money-market funds</h3><p>Mutual funds investing in short-term debt. They are investments, not deposit accounts, and can lose value.</p><div class="risk-meter"><span style="width:27%"></span></div><div class="risk-range"><span>Lower relative risk*</span><span>Short term</span></div></article>
+            <article class="investment-card portfolio-card"><div class="investment-top"><span class="invest-icon icon-portfolio">◈</span><span class="risk-label">EXAMPLE ONLY</span></div><h3>Diversified portfolios</h3><p>Spread investments across asset types, industries, or regions. Diversification may reduce concentration risk, but it does not guarantee a profit or prevent losses.</p><div class="portfolio-mix"><span style="width:48%"></span><span style="width:32%"></span><span style="width:20%"></span></div><div class="mix-legend"><span>Equities</span><span>Bonds</span><span>Other</span></div></article>
+          </div>
+          <p class="investment-footnote">*Relative risk descriptions are general educational comparisons, not guarantees. Investment values may rise or fall, and you may lose principal. This is not individualized financial advice.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-section section-pad" id="dashboard">
+        <div class="container">
+          <div class="dashboard-header">
+            <div><div class="section-kicker"><span>05 / YOUR DIGITAL DEMO</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> A LOOK AROUND</p><h2>One dashboard.<br><span>All made-up numbers.</span></h2></div>
+            <div class="dashboard-header-right"><span class="sample-tag">FICTIONAL DEMONSTRATION</span><p>Explore a sample view — no sign-up, account connection, or transaction required.</p><button class="button button-dark" type="button" data-open-demo>Try demo sign-in <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="dashboard-shell">
+            <div class="dash-topbar"><div class="dash-brand"><span class="brand-mark mini-mark"><span></span><span></span><span></span></span><strong>NEO<span> / OVERVIEW</span></strong></div><div class="dash-user"><span class="sample-avatar">JL</span><div><strong>Jordan Lee</strong><small>DEMO PROFILE</small></div><span class="chevron">⌄</span></div></div>
+            <div class="dash-content">
+              <div class="dash-welcome"><div><span class="card-category">WEDNESDAY, OCTOBER 21, 2026</span><h3>Good morning, Jordan <span>✦</span></h3><p>Here’s your fictional financial snapshot.</p></div><button class="icon-button" type="button" aria-label="More dashboard options">···</button></div>
+              <div class="dash-stats">
+                <article class="dash-stat"><div><span>DEMO TOTAL</span><span class="stat-graphic blue-graphic">↗</span></div><strong>$48,250<span>.00</span></strong><small>Illustrative only</small></article>
+                <article class="dash-stat"><div><span>ESCROW EXAMPLE</span><span class="stat-graphic violet-graphic">⌑</span></div><strong>$15,750<span>.00</span></strong><small>1 example transaction</small></article>
+                <article class="dash-stat"><div><span>SAVINGS EXAMPLE</span><span class="stat-graphic mint-graphic">⌁</span></div><strong>$32,500<span>.00</span></strong><small>Fictional money market</small></article>
+                <article class="dash-stat"><div><span>PORTFOLIO EXAMPLE</span><span class="stat-graphic gold-graphic">◈</span></div><strong>$12,480<span>.50</span></strong><small>Educational sample mix</small></article>
+              </div>
+              <div class="dash-main-grid">
+                <article class="dash-panel activity-panel"><div class="dash-panel-heading"><div><span class="card-category">SAMPLE ACTIVITY</span><h4>Recent transactions</h4></div><button class="subtle-select" id="transaction-filter" type="button" aria-pressed="false">All activity <span>⌄</span></button></div>
+                  <div class="activity-list" id="activity-list">
+                    <div class="activity-row" data-activity="escrow"><span class="activity-symbol symbol-house">⌂</span><div><strong>Escrow deposit</strong><small>NEO-ES-2048 · Oct 18, 2026</small></div><span class="activity-status">In review</span><b>−$15,750.00</b></div>
+                    <div class="activity-row" data-activity="savings"><span class="activity-symbol symbol-savings">⌁</span><div><strong>Interest illustration</strong><small>Money market demo · Oct 15, 2026</small></div><span class="activity-status activity-complete">Example</span><b>+$84.16</b></div>
+                    <div class="activity-row" data-activity="investment"><span class="activity-symbol symbol-fund">◈</span><div><strong>Portfolio allocation</strong><small>Educational sample · Oct 12, 2026</small></div><span class="activity-status activity-complete">Example</span><b>$12,480.50</b></div>
+                    <div class="activity-row" data-activity="escrow"><span class="activity-symbol symbol-check">✓</span><div><strong>Escrow release</strong><small>NEO-ES-2039 · Oct 10, 2026</small></div><span class="activity-status activity-complete">Complete</span><b>+$2,250.00</b></div>
+                  </div>
+                  <div class="activity-footnote">All transactions, dates, people, and balances are invented for illustration.</div>
+                </article>
+                <article class="dash-panel projection-panel"><div class="dash-panel-heading"><div><span class="card-category">HYPOTHETICAL SAVINGS</span><h4>A possible path</h4></div><span class="period-label">5 YEARS</span></div><div class="projection-number"><strong id="dash-projection-total">$11,761.82</strong><span>Illustrative ending balance</span></div><div class="projection-bars" id="dashboard-projection-chart" aria-label="Illustrative five-year savings projection"></div><div class="projection-years"><span>Now</span><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div><div class="projection-note">Assumes $10,000 starting amount at a fictional 3.25% APY, annual compounding. Not a promise or offer.</div></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="learn-section section-pad" id="learn">
+        <div class="container">
+          <div class="learn-header"><div><div class="section-kicker"><span>06 / KNOWLEDGE THAT MOVES WITH YOU</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR LEARNING SPACE</p><h2>Start curious.<br><span>Stay informed.</span></h2></div><p>Take what’s useful, ask better questions, and make the next decision with more context.</p></div>
+          <div class="learning-cards">
+            <a class="learning-card" href="#escrow"><span class="learn-card-number">01 · 4 MIN READ</span><span class="learn-icon">⌑</span><h3>Escrow essentials</h3><p>Who holds funds, what can trigger release, and questions to ask a provider.</p><span class="learn-arrow">Read the guide <b>↗</b></span></a>
+            <a class="learning-card" href="#money-market"><span class="learn-card-number">02 · 5 MIN READ</span><span class="learn-icon learn-icon-blue">⌁</span><h3>APY, simply explained</h3><p>Understand annual percentage yield, compounding, and why rates can move.</p><span class="learn-arrow">Read the guide <b>↗</b></span></a>
+            <a class="learning-card" href="#investing"><span class="learn-card-number">03 · 6 MIN READ</span><span class="learn-icon learn-icon-green">◈</span><h3>Risk & time horizons</h3><p>How time, goals, and risk tolerance can shape investment decisions.</p><span class="learn-arrow">Read the guide <b>↗</b></span></a>
+          </div>
+          <div class="faq-layout">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</p><h2>Frequently<br><span>asked questions.</span></h2><p class="faq-side-note">A little more context, whenever you need it.</p></div>
+            <div class="faq-list">
+              <details><summary>Is NEO Financial a real bank?<span class="faq-plus">+</span></summary><p>No. NEO Financial is a fictional educational demonstration website, not a licensed bank, credit union, broker, or escrow provider. It does not offer financial products or services.</p></details>
+              <details><summary>Are the rates, balances, or returns real?<span class="faq-plus">+</span></summary><p>No. All rates, balances, projections, people, and transaction examples on this site are invented. They are not offers, quotes, forecasts, or promises of future performance.</p></details>
+              <details><summary>Does this website accept my real banking information?<span class="faq-plus">+</span></summary><p>No. Do not enter real banking credentials, OTPs, Social Security numbers, payment details, or other sensitive information. The demo has no account connection or transaction processing.</p></details>
+              <details><summary>Are money-market accounts and money-market funds the same?<span class="faq-plus">+</span></summary><p>No. A money-market deposit account is a deposit product offered by a financial institution. A money-market mutual fund is an investment product that can lose value. Their protections, liquidity, and terms differ.</p></details>
+              <details><summary>Does NEO promise investment returns or protection?<span class="faq-plus">+</span></summary><p>No. Investment values can go up or down, and you could lose money. Nothing on this website promises returns or claims FDIC or SIPC protection for NEO. Consider consulting qualified professionals for your circumstances.</p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section section-pad" id="about">
+        <div class="container about-layout">
+          <div class="about-title"><div class="section-kicker"><span>07 / A NOTE ABOUT NEO</span><span class="kicker-line"></span></div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT NEO FINANCIAL</p><h2>Better questions.<br><span>Brighter futures.</span></h2></div>
+          <div class="about-copy"><p class="about-lead">We believe financial understanding should feel accessible, not intimidating.</p><p>NEO Financial is a fictional concept created to make common financial topics easier to explore. Our mission is to offer clear, approachable education — with transparency about what this experience is and what it isn't.</p><div class="values-row"><div><span>01</span><strong>Clarity</strong><small>Say it simply.</small></div><div><span>02</span><strong>Curiosity</strong><small>Make room to learn.</small></div><div><span>03</span><strong>Trust</strong><small>Be honest, always.</small></div></div><a href="mailto:hello@neofinancial.example" class="text-link">Contact the demo team <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">NEO<span>FINANCIAL</span></span></a><p>A clearer way forward starts with understanding.</p><span class="footer-demo-tag">FICTIONAL DEMO ONLY</span></div>
+        <div class="footer-links"><div><strong>EXPLORE</strong><a href="#escrow">Escrow education</a><a href="#money-market">Money markets</a><a href="#investing">Investment basics</a><a href="#dashboard">Demo dashboard</a></div><div><strong>LEARN</strong><a href="#learn">Learning space</a><a href="#learn">Frequently asked questions</a><a href="#about">About NEO</a><a href="mailto:hello@neofinancial.example">Contact</a></div><div><strong>IMPORTANT</strong><a href="#disclosures">Disclosures</a><a href="#disclosures">Privacy</a><a href="#disclosures">Security</a></div></div>
+      </div>
+      <div class="container footer-bottom" id="disclosures"><span>© 2026 NEO Financial Demo. All rights reserved.</span><p>NEO Financial is fictional and is not a licensed financial institution. No real financial or identity data is accepted. No deposits, withdrawals, transfers, investments, or account connections are offered. Examples are illustrative only. Hosted by GitHub Pages; GitHub logs visitor IP addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p><a href="#home" aria-label="Back to top">↑</a></div>
+    </footer>
+
+    <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close demo sign-in">×</button>
+      <div class="dialog-mark"><span class="brand-mark"><span></span><span></span><span></span></span></div>
+      <span class="dialog-overline">DEMO ACCESS ONLY</span>
+      <h2 id="dialog-title">Welcome to the<br><span>NEO walkthrough.</span></h2>
+      <p class="dialog-copy">This is a fictional sign-in preview. No email, password, real OTP, or personal information is requested or stored.</p>
+      <div class="simulated-code" aria-label="Fictional six digit demonstration code">
+        <span>2</span><span>4</span><span>6</span><span>8</span><span>1</span><span>0</span>
+      </div>
+      <div class="simulated-note"><span>✳</span><p><strong>SIMULATED VERIFICATION</strong><br>Fixed demo code shown for visual illustration only. It is not a real OTP.</p></div>
+      <button class="button button-primary dialog-verify" type="button" id="verify-demo">Complete demo verification <span aria-hidden="true">→</span></button>
+      <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
+      <p class="dialog-privacy">No backend · No secret collection · No real account</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

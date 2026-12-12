@@ -69,7 +69,7 @@ const searchableSections = [
   { id: "escrow", title: "Escrow education", keywords: "escrow stages deposit transaction release buyer seller sample status calculator protection" },
   { id: "money-market", title: "Money-market accounts and calculator", keywords: "money market savings apy interest compound liquidity rates fees deposit account mutual fund" },
   { id: "investing", title: "Investment options", keywords: "investing stocks etfs bonds treasury mutual funds portfolio diversified risk time horizon" },
-  { id: "dashboard", title: "Fictional demo dashboard", keywords: "dashboard sample balances transaction history fictional accounts projections demo" },
+  { id: "dashboard", title: "Account dashboard", keywords: "dashboard account balances transaction history savings escrow display" },
   { id: "learn", title: "Financial learning and FAQs", keywords: "learn guide faq education financial security identity privacy" },
   { id: "about", title: "About NEO Financial", keywords: "about mission contact values fictional demo" }
 ];
@@ -141,19 +141,19 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 document.querySelector("#verify-demo").addEventListener("click", () => {
-  document.querySelector("#dialog-status").textContent = "Demo verification complete — no account was accessed.";
+  document.querySelector("#dialog-status").textContent = "Account overview opened — no live bank connection was made.";
   dialog.close();
   document.querySelector("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 const transactionFilter = document.querySelector("#transaction-filter");
 transactionFilter.addEventListener("click", () => {
-  const isShowingAll = transactionFilter.dataset.filter !== "escrow";
-  transactionFilter.dataset.filter = isShowingAll ? "escrow" : "all";
-  transactionFilter.innerHTML = isShowingAll ? "Escrow only <span>⌄</span>" : "All activity <span>⌄</span>";
-  transactionFilter.setAttribute("aria-pressed", String(isShowingAll));
+  const isShowingCredits = transactionFilter.dataset.filter !== "credit";
+  transactionFilter.dataset.filter = isShowingCredits ? "credit" : "all";
+  transactionFilter.innerHTML = isShowingCredits ? "Credits only <span>⌄</span>" : "All activity <span>⌄</span>";
+  transactionFilter.setAttribute("aria-pressed", String(isShowingCredits));
   document.querySelectorAll(".activity-row").forEach((row) => {
-    row.classList.toggle("filtered-out", isShowingAll && row.dataset.activity !== "escrow");
+    row.classList.toggle("filtered-out", isShowingCredits && row.dataset.activity !== "credit");
   });
 });
 

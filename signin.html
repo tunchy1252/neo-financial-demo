@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b33">
+    <title>Sign in — NEO Financial</title>
+    <link rel="stylesheet" href="/signin.css">
+    <script src="/signin.js" defer></script>
+  </head>
+  <body>
+    <main class="signin-page">
+      <section class="signin-story" aria-label="NEO Financial">
+        <a class="brand" href="/" aria-label="NEO Financial home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">NEO<span>FINANCIAL</span></span>
+        </a>
+        <div class="story-copy">
+          <p>YOUR ACCOUNT</p>
+          <h1>Sign in to see<br>your <em>financial picture.</em></h1>
+          <p class="story-description">View balances from accounts you choose to connect.</p>
+        </div>
+      </section>
+
+      <section class="signin-panel">
+        <div class="signin-card">
+          <p class="eyebrow">SECURE ACCOUNT ACCESS</p>
+          <h2>Sign in</h2>
+          <p class="signin-intro">Use your account username or email address.</p>
+
+          <form id="signin-form" novalidate>
+            <label for="identity">Username or email</label>
+            <input id="identity" name="identity" type="text" autocomplete="username" required>
+
+            <div class="password-heading"><label for="password">Password</label></div>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+              <button id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+
+            <p class="form-error" id="form-error" aria-live="polite"></p>
+            <button class="signin-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="divider"><span>or</span></div>
+          <a class="bank-button" id="bank-link" href="/auth/truelayer">
+            <span>⌑</span><div><strong>Connect a bank account</strong><small>Read-only access via TrueLayer</small></div><b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

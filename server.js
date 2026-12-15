@@ -2,6 +2,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
 const http = require("node:http");
 const path = require("node:path");
+const { Pool } = require("pg");
 
 const ROOT = __dirname;
 const SESSION_COOKIE = "__Host-neo_session";
@@ -13,8 +14,12 @@ const API_ORIGIN = "https://api.truelayer.com";
 const STATIC_FILES = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/signin", ["signin.html", "text/html; charset=utf-8"]],
+  ["/signin.html", ["signin.html", "text/html; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
-  ["/styles.css", ["styles.css", "text/css; charset=utf-8"]]
+  ["/signin.js", ["signin.js", "text/javascript; charset=utf-8"]],
+  ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
+  ["/signin.css", ["signin.css", "text/css; charset=utf-8"]]
 ]);
 const sessions = new Map();
 
@@ -79,6 +84,14 @@ function validRedirectUri(value, production) {
       && (production ? url.protocol === "https:" : ["http:", "https:"].includes(url.protocol));
   } catch {
     return false;
+  }
+
+  function verifyPassword(password, encodedHash) {
+    const [algorithm, salt, hash] = encodedHash.split("$");
+    if (algorithm !== "scrypt" || !salt || !hash) return false;
+    const actual = crypto.scryptSync(password, salt, 64);
+    const expected = Buffer.from(hash, "base64");
+    return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
   }
 }
 
@@ -159,6 +172,11 @@ async function getAccountSummaries(fetcher, session) {
 
 function createServer({ env = process.env, fetcher = globalThis.fetch } = {}) {
   const production = env.NODE_ENV === "production";
+  const authPool = env.DATABASE_URL ? new Pool({
+    connectionString: env.DATABASE_URL,
+    ssl: production ? { rejectUnauthorized: false } : false
+  }) : null;
+  const authCookieName = production ? "__Host-neo_auth" : "neo_auth";
 
   return http.createServer(async (request, response) => {
     const url = new URL(request.url, "http://localhost");
@@ -173,6 +191,67 @@ function createServer({ env = process.env, fetcher = globalThis.fetch } = {}) {
 
     if (url.pathname === "/healthz" && request.method === "GET") {
       return send(response, 200, { ok: true });
+    }
+
+    if (url.pathname === "/api/auth/login" && request.method === "POST") {
+      if (!authPool) {
+        return send(response, 503, { error: "Database authentication is not configured." });
+      }
+      try {
+        const chunks = [];
+        for await (const chunk of request) chunks.push(chunk);
+        const body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+        const identity = typeof body.identity === "string" ? body.identity.trim().toLowerCase() : "";
+        const password = typeof body.password === "string" ? body.password : "";
+        if (!identity || password.length < 8) {
+          return send(response, 400, { error: "Enter a username or email and your password." });
+        }
+        const result = await authPool.query(
+          "SELECT id, password_hash FROM users WHERE lower(email) = $1 OR lower(username) = $1 LIMIT 1",
+          [identity]
+        );
+        const user = result.rows[0];
+        if (!user || !verifyPassword(password, user.password_hash)) {
+          return send(response, 401, { error: "The username or password is incorrect." });
+        }
+        const authSessionId = randomToken();
+        await authPool.query(
+          "INSERT INTO auth_sessions (id, user_id, expires_at) VALUES ($1, $2, NOW() + INTERVAL '12 hours')",
+          [authSessionId, user.id]
+        );
+        return send(response, 200, { authenticated: true }, {
+          "Set-Cookie": `${authCookieName}=${authSessionId}; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200${production ? "; Secure" : ""}`
+        });
+      } catch (error) {
+        return send(response, 500, { error: "Sign-in is temporarily unavailable." });
+      }
+    }
+
+    if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+      const authSessionId = getCookie(request, authCookieName);
+      if (authPool && authSessionId) await authPool.query("DELETE FROM auth_sessions WHERE id = $1", [authSessionId]);
+      return send(response, 200, { authenticated: false }, {
+        "Set-Cookie": `${authCookieName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${production ? "; Secure" : ""}`
+      });
+    }
+
+    if (url.pathname === "/api/auth/me" && request.method === "GET") {
+      const authSessionId = getCookie(request, authCookieName);
+      if (!authPool || !authSessionId) return send(response, 401, { authenticated: false });
+      try {
+        const result = await authPool.query(
+          `SELECT u.id, u.email, u.username
+           FROM auth_sessions s
+           JOIN users u ON u.id = s.user_id
+           WHERE s.id = $1 AND s.expires_at > NOW()
+           LIMIT 1`,
+          [authSessionId]
+        );
+        if (!result.rows[0]) return send(response, 401, { authenticated: false });
+        return send(response, 200, { authenticated: true, user: result.rows[0] });
+      } catch {
+        return send(response, 503, { authenticated: false, error: "Authentication service unavailable." });
+      }
     }
 
     if (url.pathname === "/auth/truelayer" && request.method === "GET") {

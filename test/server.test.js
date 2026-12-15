@@ -27,7 +27,11 @@ test("health and static pages are served without a provider configuration", asyn
 
   const page = await fetch(app.origin);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /TrueLayer/);
+  assert.match(await page.text(), /Account overview/);
+
+  const signInPage = await fetch(`${app.origin}/signin`);
+  assert.equal(signInPage.status, 200);
+  assert.match(await signInPage.text(), /Sign in/);
 
   const accounts = await fetch(`${app.origin}/api/accounts`);
   assert.deepEqual(await accounts.json(), { connected: false, configured: false });

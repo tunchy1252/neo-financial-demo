@@ -130,9 +130,14 @@ primaryNav.querySelectorAll("a").forEach((link) => {
 });
 
 const dialog = document.querySelector("#demo-dialog");
+const signinView = document.querySelector(".signin-main:not(.signup-main)");
+const signupView = document.querySelector("#signup-view");
 document.querySelectorAll("[data-open-demo]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelector("#dialog-status").textContent = "";
+    document.querySelector("#signup-status").textContent = "";
+    signinView.hidden = false;
+    signupView.hidden = true;
     dialog.showModal();
   });
 });
@@ -141,10 +146,35 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 document.querySelector("#verify-demo").addEventListener("click", () => {
-  document.querySelector("#dialog-status").textContent = "Demo verification complete — no account was accessed.";
   dialog.close();
   document.querySelector("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast("Demo walkthrough complete — no account was accessed.");
 });
+
+document.querySelector("#show-signup").addEventListener("click", () => {
+  signinView.hidden = true;
+  signupView.hidden = false;
+  document.querySelector("#create-demo-profile").focus();
+});
+document.querySelector("#show-signin").addEventListener("click", () => {
+  signupView.hidden = true;
+  signinView.hidden = false;
+  document.querySelector("#verify-demo").focus();
+});
+document.querySelector("#create-demo-profile").addEventListener("click", () => {
+  dialog.close();
+  document.querySelector("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast("Sample profile preview only — no account was created.");
+});
+
+let toastTimer;
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 4000);
+}
 
 const transactionFilter = document.querySelector("#transaction-filter");
 transactionFilter.addEventListener("click", () => {

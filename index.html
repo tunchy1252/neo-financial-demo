@@ -11,7 +11,12 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="demo-ribbon"><span class="ribbon-dot"></span> FICTIONAL DEMO · No real accounts, funds, or financial services</div>
+    <div class="demo-ribbon" role="note" aria-label="NEO Financial educational demo. No real accounts, funds, or financial services.">
+      <span class="demo-ribbon-label">NEO FINANCIAL</span>
+      <span class="demo-ribbon-divider" aria-hidden="true"></span>
+      <span class="ribbon-dot" aria-hidden="true"></span>
+      <span>Educational demo · No real accounts, funds, or financial services</span>
+    </div>
 
     <header class="site-header">
       <div class="container nav-wrap">
@@ -296,17 +301,53 @@
 
     <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Close demo sign-in">×</button>
-      <div class="dialog-mark"><span class="brand-mark"><span></span><span></span><span></span></span></div>
-      <span class="dialog-overline">DEMO ACCESS ONLY</span>
-      <h2 id="dialog-title">Welcome to the<br><span>NEO walkthrough.</span></h2>
-      <p class="dialog-copy">This is a fictional sign-in preview. No email, password, real OTP, or personal information is requested or stored.</p>
-      <div class="simulated-code" aria-label="Fictional six digit demonstration code">
-        <span>2</span><span>4</span><span>6</span><span>8</span><span>1</span><span>0</span>
+      <div class="signin-layout">
+        <aside class="signin-aside">
+          <a class="brand signin-brand" href="#home" aria-label="NEO Financial home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="brand-name">NEO<span>FINANCIAL</span></span>
+          </a>
+          <span class="signin-badge"><i></i> DEMO ENVIRONMENT</span>
+          <h2>Money feels clearer<br>when you can<br><span>explore first.</span></h2>
+          <p>Take a guided look through a fictional account experience. Nothing here connects to a real bank.</p>
+          <div class="signin-assurances">
+            <div><span>✓</span> Sample data only</div>
+            <div><span>✓</span> No account connection</div>
+            <div><span>✓</span> No personal details</div>
+          </div>
+          <div class="signin-aside-foot">A FINANCIAL EDUCATION DEMONSTRATION</div>
+        </aside>
+        <section class="signin-main" aria-label="Simulated sign-in walkthrough">
+          <span class="dialog-overline">WELCOME TO NEO</span>
+          <h3 id="dialog-title">Your demo is<br><span>ready to explore.</span></h3>
+          <p class="dialog-copy">This preview skips real sign-in. No username, password, OTP, or personal information is collected.</p>
+          <div class="signin-step"><span>VERIFICATION PREVIEW</span><span>01 <i>/</i> 01</span></div>
+          <div class="simulated-code" aria-label="Fictional six digit demonstration code">
+            <span>2</span><span>4</span><span>6</span><span>8</span><span>1</span><span>0</span>
+          </div>
+          <div class="simulated-note"><span aria-hidden="true">i</span><p><strong>SIMULATED CODE</strong><br>Fixed visual example only — not a real OTP. There is no code entry.</p></div>
+          <button class="button button-primary dialog-verify" type="button" id="verify-demo">Continue to sample dashboard <span aria-hidden="true">→</span></button>
+          <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
+          <div class="dialog-privacy"><span>⌑</span> No backend <i></i> No secret collection <i></i> No real account</div>
+          <button class="auth-switch" id="show-signup" type="button">New to NEO? <strong>Create a demo profile</strong></button>
+        </section>
+        <section class="signin-main signup-main" id="signup-view" aria-label="Create a demo profile" hidden>
+          <span class="dialog-overline">GET STARTED WITH NEO</span>
+          <h3>Create your<br><span>demo profile.</span></h3>
+          <p class="dialog-copy">Preview a sample profile and explore the dashboard. This sign-up is simulated; nothing is registered or saved.</p>
+          <div class="signup-preview">
+            <div class="signup-preview-top"><span class="card-category">FICTIONAL SAMPLE PROFILE</span><span class="preview-check">✓</span></div>
+            <div class="preview-identity"><span class="preview-avatar">AE</span><div><strong>Alex Example</strong><small>Sample member · Not a real person</small></div></div>
+            <div class="preview-detail"><span>Profile type</span><strong>Educational demo</strong></div>
+            <div class="preview-detail"><span>Account access</span><strong>Sample dashboard only</strong></div>
+          </div>
+          <div class="simulated-note"><span aria-hidden="true">i</span><p><strong>NO INFORMATION NEEDED</strong><br>Do not enter real names, email addresses, passwords, or financial details.</p></div>
+          <button class="button button-primary dialog-verify" type="button" id="create-demo-profile">Continue with sample profile <span aria-hidden="true">→</span></button>
+          <p class="dialog-status" id="signup-status" aria-live="polite"></p>
+          <div class="dialog-privacy"><span>⌑</span> No sign-up data <i></i> No backend <i></i> No real account</div>
+          <button class="auth-switch" id="show-signin" type="button">Already exploring? <strong>Back to demo sign-in</strong></button>
+        </section>
       </div>
-      <div class="simulated-note"><span>✳</span><p><strong>SIMULATED VERIFICATION</strong><br>Fixed demo code shown for visual illustration only. It is not a real OTP.</p></div>
-      <button class="button button-primary dialog-verify" type="button" id="verify-demo">Complete demo verification <span aria-hidden="true">→</span></button>
-      <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
-      <p class="dialog-privacy">No backend · No secret collection · No real account</p>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
